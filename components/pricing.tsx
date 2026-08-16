@@ -70,14 +70,14 @@ export function Pricing() {
           </p>
         </div>
 
-        <div className="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-3">
+        <div className="mx-auto mt-14 grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {plans.map((plan) => (
             <div
               key={plan.name}
               className={
                 plan.featured
-                  ? "relative flex flex-col rounded-2xl border-2 border-primary bg-card p-8 shadow-xl shadow-primary/10"
-                  : "relative flex flex-col rounded-2xl border border-border bg-card p-8"
+                  ? "relative flex flex-col rounded-2xl border-2 border-primary bg-card p-6 shadow-xl shadow-primary/10 sm:p-8"
+                  : "relative flex flex-col rounded-2xl border border-border bg-card p-6 sm:p-8"
               }
             >
               {plan.featured && (

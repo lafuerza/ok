@@ -106,7 +106,7 @@ export function Features() {
                 className="grid items-center gap-8 md:grid-cols-2 md:gap-12"
               >
                 <div className={reversed ? "md:order-2" : ""}>
-                  <h3 className="font-display text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+                  <h3 className="text-balance font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl md:text-3xl">
                     {feature.title}
                   </h3>
                   <ul className="mt-6 flex flex-col gap-3">
@@ -130,6 +130,7 @@ export function Features() {
                       width={1366}
                       height={768}
                       className="h-auto w-full"
+                      sizes="(max-width: 768px) 100vw, 50vw"
                     />
                   </div>
                 </div>

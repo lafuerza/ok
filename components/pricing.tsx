@@ -62,7 +62,7 @@ export function Pricing() {
             Modalidades de pago
           </span>
           <h2 className="mt-3 text-balance font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-            Elige la modalidad que se adapta a ti
+            Impulsa tu negocio con el plan ideal
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
             Planes flexibles diseñados para cada etapa de tu negocio. Activa tu punto

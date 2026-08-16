@@ -65,8 +65,8 @@ export function Pricing() {
             Elige la modalidad que se adapta a ti
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-            Tres formas simples de comenzar con Uplink. Sin letra pequeña: eliges,
-            pagas y empiezas a vender.
+            Planes flexibles diseñados para cada etapa de tu negocio. Activa tu punto
+            de venta hoy, paga solo por lo que necesitas y escala cuando estés listo.
           </p>
         </div>
 

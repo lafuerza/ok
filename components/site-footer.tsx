@@ -6,21 +6,12 @@ const columns = [
     links: [
       { label: "Funciones", href: "#funciones" },
       { label: "Modalidades de pago", href: "#precios" },
-      { label: "Demo", href: "#contacto" },
     ],
   },
   {
     title: "Empresa",
     links: [
       { label: "Sobre Uplink", href: "#producto" },
-      { label: "Contacto", href: "#contacto" },
-    ],
-  },
-  {
-    title: "Soporte",
-    links: [
-      { label: "Centro de ayuda", href: "#contacto" },
-      { label: "Actualizaciones", href: "#funciones" },
     ],
   },
 ]
@@ -29,14 +20,14 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-background">
       <div className="mx-auto max-w-6xl px-4 py-12 md:px-6">
-        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>
             <Image
               src="/uplink-logo.png"
               alt="Uplink"
-              width={140}
-              height={38}
-              className="h-8 w-auto"
+              width={260}
+              height={70}
+              className="h-12 w-auto md:h-14"
             />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
               Sistema de punto de venta y gestión moderno para hacer crecer tu negocio.

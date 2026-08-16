@@ -1,32 +1,49 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { Menu, X } from "lucide-react"
+import { Menu, X, TreePine } from "lucide-react"
 
 const navLinks = [
   { label: "Producto", href: "#producto" },
   { label: "Funciones", href: "#funciones" },
   { label: "Modalidades de pago", href: "#precios" },
-  { label: "Contacto", href: "#contacto" },
 ]
+
+// Muestra el ícono navideño desde el 15 hasta el 26 de diciembre y lo retira al pasar la fecha.
+function isChristmasSeason(date: Date) {
+  const month = date.getMonth() // 11 = diciembre
+  const day = date.getDate()
+  return month === 11 && day >= 15 && day <= 26
+}
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
+  const [christmas, setChristmas] = useState(false)
+
+  useEffect(() => {
+    setChristmas(isChristmasSeason(new Date()))
+  }, [])
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-6">
-        <a href="#" className="flex items-center gap-2" aria-label="Uplink inicio">
+      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 md:px-6">
+        <a href="#" className="relative flex items-center gap-2" aria-label="Uplink inicio">
           <Image
             src="/uplink-logo.png"
             alt="Uplink"
-            width={140}
-            height={38}
-            className="h-8 w-auto"
+            width={260}
+            height={70}
+            className="h-11 w-auto sm:h-12 md:h-14 lg:h-16"
             priority
           />
+          {christmas && (
+            <TreePine
+              className="absolute -right-3 -top-2 h-5 w-5 rotate-12 text-green-600 sm:h-6 sm:w-6"
+              aria-hidden="true"
+            />
+          )}
         </a>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Navegación principal">
@@ -42,11 +59,6 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <Button
-            variant="ghost"
-            nativeButton={false}
-            render={<a href="#contacto">Iniciar sesión</a>}
-          />
           <Button nativeButton={false} render={<a href="#precios">Ver modalidades de pago</a>} />
         </div>
 
@@ -75,15 +87,6 @@ export function SiteHeader() {
               </a>
             ))}
             <div className="mt-2 flex flex-col gap-2">
-              <Button
-                variant="outline"
-                nativeButton={false}
-                render={
-                  <a href="#contacto" onClick={() => setOpen(false)}>
-                    Iniciar sesión
-                  </a>
-                }
-              />
               <Button
                 nativeButton={false}
                 render={

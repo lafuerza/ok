@@ -55,7 +55,7 @@ export function Features() {
             Funciones
           </span>
           <h2 className="mt-3 text-balance font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-            Todo lo que tu negocio necesita
+            Impulsa tu negocio con el plan ideal
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
             Uplink reúne las herramientas esenciales para vender, controlar y hacer

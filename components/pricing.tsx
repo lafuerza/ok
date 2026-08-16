@@ -7,32 +7,45 @@ import { WhatsAppLeadDialog } from "@/components/whatsapp-lead-dialog"
 
 const plans = [
   {
-    name: "Pago Anual",
-    price: "$200",
-    priceNote: "un solo pago",
-    description: "Instalación local con licencia por 1 año.",
+    name: "Avanzado",
+    price: "$35",
+    priceNote: "USD",
+    description: "El comienzo perfecto para vender más en línea.",
     features: [
-      "Instalación local",
-      "Uso limitado de 1 año de la licencia",
-      "Servicio en la nube: 10 USD mensual",
-      "Soporte y actualizaciones: costo adicional",
+      "Instalación, configuración y capacitación inicial",
+      "Licencia renovable cada 30 días",
+      "Disponible solo en red local",
     ],
-    cta: "Elegir Pago Anual",
+    cta: "Elegir Avanzado",
     featured: false,
   },
   {
-    name: "Pago único",
+    name: "Elite",
+    price: "$200",
+    priceNote: "USD",
+    description: "Máximo control y personalización.",
+    features: [
+      "Instalación local con licencia por 1 año",
+      "Licencia renovable cada 365 días",
+      "Instalación, configuración y capacitación inicial",
+      "Puntos de venta ilimitados",
+    ],
+    cta: "Elegir Elite",
+    featured: true,
+  },
+  {
+    name: "Premium",
     price: "$250",
-    priceNote: "un solo pago",
-    description: "Instalación local con licencia permanente.",
+    priceNote: "USD",
+    description: "Automatiza y optimiza tu negocio.",
     features: [
       "Instalación, configuración y capacitación inicial",
       "Uso ilimitado y permanente de la licencia",
       "Puntos de venta ilimitados",
       "Disponible desde cualquier lugar",
     ],
-    cta: "Elegir Pago único",
-    featured: true,
+    cta: "Elegir Premium",
+    featured: false,
   },
 ]
 
@@ -52,12 +65,12 @@ export function Pricing() {
             Elige la modalidad que se adapta a ti
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-            Dos formas simples de comenzar con Uplink. Sin letra pequeña: eliges,
-            pagas una vez y empiezas a vender.
+            Tres formas simples de comenzar con Uplink. Sin letra pequeña: eliges,
+            pagas y empiezas a vender.
           </p>
         </div>
 
-        <div className="mx-auto mt-14 grid max-w-4xl gap-6 md:grid-cols-2">
+        <div className="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-3">
           {plans.map((plan) => (
             <div
               key={plan.name}

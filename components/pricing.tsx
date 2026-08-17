@@ -70,59 +70,135 @@ export function Pricing() {
           </p>
         </div>
 
-        <div className="mx-auto mt-14 grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {plans.map((plan) => (
-            <div
-              key={plan.name}
-              className={
-                plan.featured
-                  ? "relative flex flex-col rounded-2xl border-2 border-primary bg-card p-6 shadow-xl shadow-primary/10 sm:p-8"
-                  : "relative flex flex-col rounded-2xl border border-border bg-card p-6 sm:p-8"
-              }
-            >
-              {plan.featured && (
-                <span className="absolute -top-3 left-8 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
-                  Más recomendado
-                </span>
-              )}
+        <div className="mx-auto mt-14 grid max-w-5xl items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {plans.map((plan) => {
+            const content = (
+              <>
+                {plan.featured && (
+                  <span className="absolute -top-3 left-8 z-10 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
+                    Más recomendado
+                  </span>
+                )}
 
-              <h3 className="font-display text-xl font-bold text-foreground">
-                {plan.name}
-              </h3>
-              <p className="mt-1 text-sm text-muted-foreground">{plan.description}</p>
+                <div className="flex h-full flex-col">
+                  <h3 className="font-display text-xl font-bold text-foreground">
+                    {plan.name}
+                  </h3>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {plan.description}
+                  </p>
 
-              <div className="mt-6 flex items-end gap-2">
-                <span className="font-display text-5xl font-bold tracking-tight text-foreground">
-                  {plan.price}
-                </span>
-                <span className="mb-1 text-sm font-medium text-muted-foreground">
-                  {plan.priceNote}
-                </span>
-              </div>
-
-              <ul className="mt-8 flex flex-col gap-3">
-                {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-3 text-sm text-foreground">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                      <Check className="h-3 w-3" />
+                  <div className="mt-6 flex items-end gap-2">
+                    <span className="font-display text-5xl font-bold tracking-tight text-foreground">
+                      {plan.price}
                     </span>
-                    <span className="leading-relaxed">{feature}</span>
-                  </li>
-                ))}
-              </ul>
+                    <span className="mb-1 text-sm font-medium text-muted-foreground">
+                      {plan.priceNote}
+                    </span>
+                  </div>
 
-              <Button
-                size="lg"
-                variant={plan.featured ? "default" : "outline"}
-                className="mt-8 w-full"
-                onClick={() =>
-                  setSelectedPlan({ name: plan.name, price: plan.price })
-                }
+                  <ul className="mt-8 flex flex-col gap-3">
+                    {plan.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className="flex items-start gap-3 text-sm text-foreground"
+                      >
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                          <Check className="h-3 w-3" />
+                        </span>
+                        <span className="leading-relaxed">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <Button
+                    size="lg"
+                    variant={plan.featured ? "default" : "outline"}
+                    className="mt-8 w-full"
+                    onClick={() =>
+                      setSelectedPlan({
+                        name: plan.name,
+                        price: plan.price,
+                        currency: plan.priceNote,
+                      })
+                    }
+                  >
+                    {plan.cta}
+                  </Button>
+                </div>
+              </>
+            )
+
+            if (plan.featured) {
+              return (
+                <div
+                  key={plan.name}
+                  className="edge-lighting relative rounded-2xl p-[2px] shadow-xl shadow-primary/10"
+                >
+                  <span className="absolute -top-3 left-8 z-10 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
+                    Más recomendado
+                  </span>
+                  <div className="relative flex h-full flex-col rounded-[1.2rem] bg-card p-6 sm:p-8">
+                    <div className="flex h-full flex-col">
+                      <h3 className="font-display text-xl font-bold text-foreground">
+                        {plan.name}
+                      </h3>
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        {plan.description}
+                      </p>
+
+                      <div className="mt-6 flex items-end gap-2">
+                        <span className="font-display text-5xl font-bold tracking-tight text-foreground">
+                          {plan.price}
+                        </span>
+                        <span className="mb-1 text-sm font-medium text-muted-foreground">
+                          {plan.priceNote}
+                        </span>
+                      </div>
+
+                      <ul className="mt-8 flex flex-col gap-3">
+                        {plan.features.map((feature) => (
+                          <li
+                            key={feature}
+                            className="flex items-start gap-3 text-sm text-foreground"
+                          >
+                            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                              <Check className="h-3 w-3" />
+                            </span>
+                            <span className="leading-relaxed">{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <Button
+                        size="lg"
+                        variant="default"
+                        className="mt-8 w-full"
+                        onClick={() =>
+                          setSelectedPlan({
+                            name: plan.name,
+                            price: plan.price,
+                            currency: plan.priceNote,
+                          })
+                        }
+                      >
+                        {plan.cta}
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              )
+            }
+
+            return (
+              <div
+                key={plan.name}
+                className="relative flex flex-col rounded-2xl border border-border bg-card p-6 sm:p-8"
               >
-                {plan.cta}
-              </Button>
-            </div>
-          ))}
+                {content}
+              </div>
+            )
+          })}
         </div>
       </div>
 

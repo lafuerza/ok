@@ -22,11 +22,11 @@ export function Hero() {
             Sistema de punto de venta y gestión
           </span>
 
-          <h1 className="text-balance font-display text-4xl font-bold leading-[1.05] tracking-tight text-foreground md:text-6xl">
+          <h1 className="text-balance font-display text-3xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl sm:leading-[1.05] md:text-5xl lg:text-6xl">
             Controla tu negocio con <span className="text-primary">Uplink</span>
           </h1>
 
-          <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
+          <p className="max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
             Vende más rápido, controla tu inventario y entiende tus números desde un
             solo lugar. Uplink funciona en instalación local o en la nube, adaptándose
             al ritmo de tu negocio.
@@ -66,6 +66,7 @@ export function Hero() {
               width={1200}
               height={900}
               className="h-auto w-full"
+              sizes="(max-width: 1024px) 100vw, 50vw"
               priority
             />
           </div>

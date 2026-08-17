@@ -7,32 +7,45 @@ import { WhatsAppLeadDialog } from "@/components/whatsapp-lead-dialog"
 
 const plans = [
   {
-    name: "Pago Anual",
-    price: "$200",
-    priceNote: "un solo pago",
-    description: "Instalación local con licencia por 1 año.",
+    name: "Avanzado",
+    price: "$35",
+    priceNote: "USD",
+    description: "El comienzo perfecto para vender más en línea.",
     features: [
-      "Instalación local",
-      "Uso limitado de 1 año de la licencia",
-      "Servicio en la nube: 10 USD mensual",
-      "Soporte y actualizaciones: costo adicional",
+      "Instalación, configuración y capacitación inicial",
+      "Licencia renovable cada 30 días",
+      "Disponible solo en red local",
     ],
-    cta: "Elegir Pago Anual",
+    cta: "Elegir Avanzado",
     featured: false,
   },
   {
-    name: "Pago único",
+    name: "Elite",
+    price: "$200",
+    priceNote: "USD",
+    description: "Máximo control y personalización.",
+    features: [
+      "Instalación local con licencia por 1 año",
+      "Licencia renovable cada 365 días",
+      "Instalación, configuración y capacitación inicial",
+      "Puntos de venta ilimitados",
+    ],
+    cta: "Elegir Elite",
+    featured: true,
+  },
+  {
+    name: "Premium",
     price: "$250",
-    priceNote: "un solo pago",
-    description: "Instalación local con licencia permanente.",
+    priceNote: "USD",
+    description: "Automatiza y optimiza tu negocio.",
     features: [
       "Instalación, configuración y capacitación inicial",
       "Uso ilimitado y permanente de la licencia",
       "Puntos de venta ilimitados",
       "Disponible desde cualquier lugar",
     ],
-    cta: "Elegir Pago único",
-    featured: true,
+    cta: "Elegir Premium",
+    featured: false,
   },
 ]
 
@@ -49,67 +62,143 @@ export function Pricing() {
             Modalidades de pago
           </span>
           <h2 className="mt-3 text-balance font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-            Elige la modalidad que se adapta a ti
+            Impulsa tu negocio con el plan ideal
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-            Dos formas simples de comenzar con Uplink. Sin letra pequeña: eliges,
-            pagas una vez y empiezas a vender.
+            Planes flexibles diseñados para cada etapa de tu negocio. Activa tu punto
+            de venta hoy, paga solo por lo que necesitas y escala cuando estés listo.
           </p>
         </div>
 
-        <div className="mx-auto mt-14 grid max-w-4xl gap-6 md:grid-cols-2">
-          {plans.map((plan) => (
-            <div
-              key={plan.name}
-              className={
-                plan.featured
-                  ? "relative flex flex-col rounded-2xl border-2 border-primary bg-card p-8 shadow-xl shadow-primary/10"
-                  : "relative flex flex-col rounded-2xl border border-border bg-card p-8"
-              }
-            >
-              {plan.featured && (
-                <span className="absolute -top-3 left-8 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
-                  Más recomendado
-                </span>
-              )}
+        <div className="mx-auto mt-14 grid max-w-5xl items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {plans.map((plan) => {
+            const content = (
+              <>
+                {plan.featured && (
+                  <span className="absolute -top-3 left-8 z-10 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
+                    Más recomendado
+                  </span>
+                )}
 
-              <h3 className="font-display text-xl font-bold text-foreground">
-                {plan.name}
-              </h3>
-              <p className="mt-1 text-sm text-muted-foreground">{plan.description}</p>
+                <div className="flex h-full flex-col">
+                  <h3 className="font-display text-xl font-bold text-foreground">
+                    {plan.name}
+                  </h3>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {plan.description}
+                  </p>
 
-              <div className="mt-6 flex items-end gap-2">
-                <span className="font-display text-5xl font-bold tracking-tight text-foreground">
-                  {plan.price}
-                </span>
-                <span className="mb-1 text-sm font-medium text-muted-foreground">
-                  {plan.priceNote}
-                </span>
-              </div>
-
-              <ul className="mt-8 flex flex-col gap-3">
-                {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-3 text-sm text-foreground">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                      <Check className="h-3 w-3" />
+                  <div className="mt-6 flex items-end gap-2">
+                    <span className="font-display text-5xl font-bold tracking-tight text-foreground">
+                      {plan.price}
                     </span>
-                    <span className="leading-relaxed">{feature}</span>
-                  </li>
-                ))}
-              </ul>
+                    <span className="mb-1 text-sm font-medium text-muted-foreground">
+                      {plan.priceNote}
+                    </span>
+                  </div>
 
-              <Button
-                size="lg"
-                variant={plan.featured ? "default" : "outline"}
-                className="mt-8 w-full"
-                onClick={() =>
-                  setSelectedPlan({ name: plan.name, price: plan.price })
-                }
+                  <ul className="mt-8 flex flex-col gap-3">
+                    {plan.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className="flex items-start gap-3 text-sm text-foreground"
+                      >
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                          <Check className="h-3 w-3" />
+                        </span>
+                        <span className="leading-relaxed">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <Button
+                    size="lg"
+                    variant={plan.featured ? "default" : "outline"}
+                    className="mt-8 w-full"
+                    onClick={() =>
+                      setSelectedPlan({
+                        name: plan.name,
+                        price: plan.price,
+                        currency: plan.priceNote,
+                      })
+                    }
+                  >
+                    {plan.cta}
+                  </Button>
+                </div>
+              </>
+            )
+
+            if (plan.featured) {
+              return (
+                <div
+                  key={plan.name}
+                  className="edge-lighting relative rounded-2xl p-[2px] shadow-xl shadow-primary/10"
+                >
+                  <span className="absolute -top-3 left-8 z-10 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
+                    Más recomendado
+                  </span>
+                  <div className="relative flex h-full flex-col rounded-[1.2rem] bg-card p-6 sm:p-8">
+                    <div className="flex h-full flex-col">
+                      <h3 className="font-display text-xl font-bold text-foreground">
+                        {plan.name}
+                      </h3>
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        {plan.description}
+                      </p>
+
+                      <div className="mt-6 flex items-end gap-2">
+                        <span className="font-display text-5xl font-bold tracking-tight text-foreground">
+                          {plan.price}
+                        </span>
+                        <span className="mb-1 text-sm font-medium text-muted-foreground">
+                          {plan.priceNote}
+                        </span>
+                      </div>
+
+                      <ul className="mt-8 flex flex-col gap-3">
+                        {plan.features.map((feature) => (
+                          <li
+                            key={feature}
+                            className="flex items-start gap-3 text-sm text-foreground"
+                          >
+                            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                              <Check className="h-3 w-3" />
+                            </span>
+                            <span className="leading-relaxed">{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <Button
+                        size="lg"
+                        variant="default"
+                        className="mt-8 w-full"
+                        onClick={() =>
+                          setSelectedPlan({
+                            name: plan.name,
+                            price: plan.price,
+                            currency: plan.priceNote,
+                          })
+                        }
+                      >
+                        {plan.cta}
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              )
+            }
+
+            return (
+              <div
+                key={plan.name}
+                className="relative flex flex-col rounded-2xl border border-border bg-card p-6 sm:p-8"
               >
-                {plan.cta}
-              </Button>
-            </div>
-          ))}
+                {content}
+              </div>
+            )
+          })}
         </div>
       </div>
 

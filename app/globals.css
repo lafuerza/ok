@@ -75,3 +75,67 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Efecto Edge Lighting (estilo Samsung): luz que recorre el borde de la tarjeta. */
+@property --edge-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes edge-rotate {
+  to {
+    --edge-angle: 360deg;
+  }
+}
+
+.edge-lighting {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Borde luminoso animado que aparece en el espacio de padding de la tarjeta. */
+.edge-lighting::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--edge-angle),
+    transparent 0deg,
+    transparent 190deg,
+    var(--primary) 270deg,
+    var(--accent) 310deg,
+    var(--primary) 350deg,
+    transparent 360deg
+  );
+  animation: edge-rotate 3.5s linear infinite;
+}
+
+/* Resplandor difuso alrededor de la tarjeta para reforzar la sensacion de iluminacion. */
+.edge-lighting::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: -6px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--edge-angle),
+    transparent 0deg,
+    transparent 210deg,
+    var(--primary) 290deg,
+    var(--accent) 320deg,
+    transparent 360deg
+  );
+  filter: blur(16px);
+  opacity: 0.55;
+  animation: edge-rotate 3.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edge-lighting::before,
+  .edge-lighting::after {
+    animation: none;
+  }
+}
